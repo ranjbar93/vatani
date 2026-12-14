@@ -1,0 +1,41 @@
+/* ============================================================
+   هیرو سینمایی اسکرولی — «از زمین تا مقصد شما»
+   پورت‌شده از فایل آپلودی کاربر؛ ویدیوی ۳۰۰ فریمی روی canvas
+   با اسکرول scrub و چهار استیج متن. سازگار با تم روز و شب و Lenis.
+   ============================================================ */
+#seq-hero { height: 560vh; position: relative; --ac: var(--color-5); }
+#seq-hero .stk { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 12px; }
+#seq-hero .sqp { position: relative; height: 100%; border-radius: 36px; overflow: hidden; background: #05070b; }
+#seq-hero #sq { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#seq-hero .sqg { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #0008 0, #0000 34%, #0000 52%, #000b 100%); }
+
+#seq-hero .stg { position: absolute; inset-inline: 0; bottom: 0; padding: 0 clamp(24px, 6vw, 84px) clamp(76px, 13vh, 130px); color: #fff; max-width: 980px; pointer-events: none; }
+#seq-hero .stg h1, #seq-hero .stg h2 { font-family: var(--font-1); color: #fff; font-size: clamp(36px, 6.4vw, 96px); margin-bottom: 10px; line-height: 1.2; font-weight: 800; }
+#seq-hero .stg p { font-family: var(--font-1); color: #e6e9f0; font-size: clamp(16px, 1.7vw, 22px); max-width: 560px; font-weight: 500; line-height: 2; }
+#seq-hero .stg .ey { color: #ff8a78; font-weight: 700; font-size: clamp(14px, 1.4vw, 18px); display: inline-block; margin-bottom: 10px; }
+#seq-hero .stg a { pointer-events: auto; }
+#seq-hero .cta-seq { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+#seq-hero .s2, #seq-hero .s3, #seq-hero .s4 { opacity: 0; }
+
+#seq-hero .sqb { position: absolute; bottom: 28px; inset-inline: clamp(24px, 6vw, 84px); height: 3px; background: #ffffff30; border-radius: 3px; overflow: hidden; }
+#seq-hero .sqb i { display: block; height: 100%; background: var(--ac); transform: scaleX(0); transform-origin: right; }
+#seq-hero .sqh { position: absolute; bottom: 46px; inset-inline-end: clamp(24px, 6vw, 84px); color: #fff; font-size: 14px; font-weight: 600; animation: vt-bob 1.6s ease-in-out infinite; }
+@keyframes vt-bob { 50% { transform: translateY(6px); } }
+#seq-hero .sqld { position: absolute; top: 50%; inset-inline: 0; text-align: center; color: #ffffffb0; font-size: 15px; font-weight: 500; }
+
+/* حالت جایگزین (کاهش حرکت یا نبود ویدیو): فریم پایانی ثابت */
+#seq-hero.rm { height: auto; }
+#seq-hero.rm .stk { position: relative; height: 84vh; }
+#seq-hero.rm .s1, #seq-hero.rm .sqh { display: none; }
+#seq-hero.rm .s4 { opacity: 1; }
+#seq-hero.rm .sqg { background: linear-gradient(180deg, #000c 0, #0006 40%, #000c 100%); }
+
+/* --- ناوبری روی بوم تیره (فقط در تم روز و وقتی هیرو سینمایی در بالای صفحه است) --- */
+#site-nav.nav-on-dark:not(.is-solid) .nav__logo,
+#site-nav.nav-on-dark:not(.is-solid) .nav__links a { color: #fff; }
+#site-nav.nav-on-dark:not(.is-solid) .nav__logo svg { color: #fff; }
+#site-nav.nav-on-dark:not(.is-solid) .nav__links a:hover,
+#site-nav.nav-on-dark:not(.is-solid) .nav__links a:focus-visible { color: var(--color-5); }
+#site-nav.nav-on-dark:not(.is-solid) .m-btn-2 { border-color: rgba(255, 255, 255, .75); color: #fff; }
+#site-nav.nav-on-dark:not(.is-solid) .m-theme { border-color: rgba(255, 255, 255, .55); color: #fff; }
+#site-nav.nav-on-dark:not(.is-solid) .m-btn-2:hover { border-color: var(--color-5); color: var(--color-5); }

@@ -1,0 +1,74 @@
+/* ============================================================
+   تم روز و شب — بازرگانی وطنی
+   روز: پالت اصلی قالب 8B · شب: وارونگی حرفه‌ای با حفظ نقش‌ها
+   اکسنت نارنجی و نقش همه اجزا در هر دو تم ثابت می‌ماند.
+   ============================================================ */
+
+/* ---------- توکن‌های تم شب ---------- */
+:root[data-theme="night"] {
+  --color-1: #101014;   /* زمینه صفحه */
+  --color-2: #1e1e24;   /* سطح متمایز (کارت روشن/باند تماس و …) */
+  --color-3: #eaeaee;   /* متن اصلی + باندهای معکوس (tempo/lab/footer/overlay) */
+  --color-4: #a2a2ab;   /* متن ثانویه */
+  --color-5: #ff4d1a;   /* اکسنت — ثابت */
+  --color-6: #15151a;   /* دکمه‌های قرصی و متن روی باندهای روشن */
+  --color-7: #8f8f98;   /* متن آرام */
+  --color-8: #66666f;   /* کپشن روی باندهای روشن */
+}
+
+/* گذار نرم بین تم‌ها */
+html[data-theme] { color-scheme: light; }
+html[data-theme="night"] { color-scheme: dark; }
+body,
+#site-nav, #footer, #tempo, #lab, #contact,
+.m-surface, .m-surface-2, .m-surface-3, .pd-media, .pd-price-row,
+.auth, .auth-side, .auth-tabs button, .toast, .modal-box,
+.ct-map, .wk-shot, .mt-shot, .lb-shot, .po-shot, .st-face, .ab-media,
+.adm-side, .adm-panel, .adm-stat, .tbl th, .tbl td, .msg-card,
+.icon-btn, .pt-chip, .auth-tabs, .adm-link, .prod-empty {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+
+/* ---------- دکمه تغییر تم ---------- */
+.m-theme { display: inline-flex; align-items: center; gap: 10px; padding: 11px 18px; border: 1px solid var(--color-3); border-radius: var(--radius-2); background: transparent; color: var(--color-3); font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .25s, color .25s, transform .25s; }
+.m-theme:hover { border-color: var(--color-5); color: var(--color-5); }
+.m-theme__ico { position: relative; width: 18px; height: 18px; flex: none; }
+.m-theme__ico svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.2,.9,.1,1), opacity .3s; }
+.m-theme__sun { opacity: 0; transform: rotate(-120deg) scale(.5); }
+.m-theme__moon { opacity: 1; transform: rotate(0deg) scale(1); }
+html[data-theme="night"] .m-theme__sun { opacity: 1; transform: rotate(0deg) scale(1); }
+html[data-theme="night"] .m-theme__moon { opacity: 0; transform: rotate(120deg) scale(.5); }
+@media (hover: hover) { .m-theme:hover .m-theme__sun { transform: rotate(360deg); } .m-theme:hover .m-theme__moon { transform: rotate(-360deg); } }
+
+/* نسخه فشرده داخل پنل مدیریت */
+.m-theme--chip { padding: 9px 14px; font-size: 13.5px; }
+
+/* ---------- صیقل شب ---------- */
+:root[data-theme="night"] {
+  /* لبه‌های مویین روی زمینه تیره، کمی روشن‌تر می‌مانند */
+}
+:root[data-theme="night"] img { filter: brightness(.94) saturate(.96); }
+:root[data-theme="night"] .m-surface-3__img,
+:root[data-theme="night"] .wk-shot img,
+:root[data-theme="night"] .po-shot img,
+:root[data-theme="night"] .pr-shot img,
+:root[data-theme="night"] .pcard__media img,
+:root[data-theme="night"] .pd-media img,
+:root[data-theme="night"] .a-cover img,
+:root[data-theme="night"] .mt-shot img,
+:root[data-theme="night"] .lb-shot img,
+:root[data-theme="night"] .st-room__img,
+:root[data-theme="night"] .st-col__img,
+:root[data-theme="night"] .ab-media img,
+:root[data-theme="night"] .ct-band img,
+:root[data-theme="night"] .m-btn__streak img { filter: brightness(1); }
+:root[data-theme="night"] .m-pill img { filter: brightness(1); }
+/* لرزه سایه‌های سطحی شب */
+:root[data-theme="night"] .pcard, :root[data-theme="night"] .adm-panel, :root[data-theme="night"] .modal-box { box-shadow: 0 18px 44px -22px rgb(0 0 0 / .7); }
+/* افکت blend لوگو در شب */
+:root[data-theme="night"] #site-nav .nav__logo svg { filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body, #site-nav, #footer, #tempo, #lab, #contact,
+  .m-surface, .m-surface-2, .m-surface-3 { transition: none; }
+}
